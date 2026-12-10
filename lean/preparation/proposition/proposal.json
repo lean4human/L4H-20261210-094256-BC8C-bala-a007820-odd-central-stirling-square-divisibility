@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S(r,k)$ be the Stirling number of the second kind, the number of partitions of an $r$-element set into exactly $k$ nonempty blocks. The central sequence in OEIS A007820 is $a(m)=S(2m,m)$.",
+      "id": "central-stirling-definition",
+      "lean_fragment": "Nat.stirlingSecond (2 * (2 * n + 1)) (2 * n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is indexed from $0$. Divisibility is in the natural numbers.",
+      "id": "natural-index-and-divisibility-domain",
+      "lean_fragment": "∀ (n : ℕ), (2 * n + 1) ^ 2 ∣\n    Nat.stirlingSecond (2 * (2 * n + 1)) (2 * n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Bala’s conjecture that $(2n+1)^2$ divides $a(2n+1)$ for every nonnegative integer $n$. In terms of Stirling numbers, this is\n$$\n(2n+1)^2 \\mid S(4n+2,2n+1).\n$$",
+      "id": "odd-index-square-divisibility",
+      "lean_fragment": "∀ (n : ℕ), (2 * n + 1) ^ 2 ∣\n    Nat.stirlingSecond (2 * (2 * n + 1)) (2 * n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-40eac9cd4099531f8a001b8168e1a6bc3e13808c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the divisibility directly using Mathlib’s second-kind Stirling function and quantifies over all natural n.",
+      "credit": "Peter Bala proposed the conjecture in the third OEIS comment on March 30, 2025. The fourth comment records Joaquim Manji Jung’s November 2026 proof announcement. A pinned TrureTuring theorem supplies the formal proof cited here.",
+      "motivation": "OEIS A007820 records the central entries of the second-kind Stirling triangle. Bala asks for a uniform square factor at every odd index.",
+      "statement": "Let $S(r,k)$ be the Stirling number of the second kind, the number of partitions of an $r$-element set into exactly $k$ nonempty blocks. The central sequence in OEIS A007820 is $a(m)=S(2m,m)$.\n\nProve Bala’s conjecture that $(2n+1)^2$ divides $a(2n+1)$ for every nonnegative integer $n$. In terms of Stirling numbers, this is\n$$\n(2n+1)^2 \\mid S(4n+2,2n+1).\n$$",
+      "title": "Bala’s square divisibility conjecture for odd-indexed central Stirling numbers"
+    },
+    "zh": {
+      "contribution": "形式命题用 Mathlib 的第二类斯特林数函数直接表达整除关系，对每个自然数 n 量化，包含 n 等于零的情形。",
+      "credit": "彼得·巴拉于 2025 年 3 月 30 日在 OEIS 第三条评论提出猜想。第四条评论记载 Joaquim Manji Jung 于 2026 年 11 月宣布证明。本题引用固定版本的 TrureTuring 定理作为形式证明。",
+      "motivation": "OEIS A007820 记录第二类斯特林数三角形中的中心项。彼得·巴拉猜想，每个奇数下标的平方都整除相应中心项。",
+      "statement": "设 $S(r,k)$ 是第二类斯特林数，即将一个含 $r$ 个元素的集合划分为恰好 $k$ 个非空块的方式数。OEIS A007820 给出的中心斯特林数列为 $a(m)=S(2m,m)$。\n\n证明对每个非负整数 $n$，$(2n+1)^2$ 整除 $a(2n+1)$。这等价于\n$$\n(2n+1)^2 \\mid S(4n+2,2n+1).\n$$",
+      "title": "巴拉关于奇数下标中心斯特林数的平方整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094256-BC8C-bala-a007820-odd-central-stirling-square-divisibility",
+  "review_scope": {
+    "boundary_cases": "The zero input gives odd index 1 and the instance 1 ∣ S(2,1). The sequence starts with a(0) = 1.",
+    "correspondence": {
+      "conclusion": "The square (2n+1)^2 divides a(2n+1), namely S(4n+2,2n+1), at every natural n.",
+      "correspondence": "The substitution m = 2n+1 in S(2m,m) gives the Lean first argument 2 * (2 * n + 1) and the second argument 2 * n + 1.",
+      "definitions": "The source sequence has a(m) = S(2m,m). The frozen Lean target expands the sequence term as Nat.stirlingSecond at the corresponding row and column.",
+      "hypotheses": "All nonnegative n are in scope and the sequence index 2n+1 is odd by construction. Divisibility is taken in the natural numbers.",
+      "reviewer": "site-review-UwV-rBMk75pFXQeujgqNAFZ_hKCTTAvxZWxIDz1uWZU",
+      "scope": "The frozen proposition covers the entire third OEIS comment. The fourth comment refers to that same conjecture and announces its proof.",
+      "source_statement": "The full assertion is OEIS A007820 COMMENTS entry 3, dated March 30, 2025, read with NAME, COMMENTS entry 2 and OFFSET."
+    },
+    "dependencies": "The target imports Mathlib. The referenced TrureTuring module is used by the solution file to prove this same proposition.",
+    "domains": "The index n and both Stirling arguments are natural numbers. Divisibility has natural-number divisor and dividend.",
+    "nonvacuity": "The domain contains zero, and 2n+1 is positive for every natural n. There are no auxiliary premises to satisfy.",
+    "preparer": "site-publication-40eac9cd4099531f8a001b8168e1a6bc3e13808c",
+    "reviewer": "site-review-UwV-rBMk75pFXQeujgqNAFZ_hKCTTAvxZWxIDz1uWZU",
+    "source_sha256": "a91a8a053632488109593e3727b124a1fc1be2f4f9d7ad264dc92ae089796882",
+    "target_digest": "951ebe33d053ce5943febd3cf26047b3bc27ef6c7329a03286de198733834811"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A007820, COMMENTS, third entry, signed Peter Bala, March 30, 2025. It reads “Conjecture: a(2*n+1) is divisible by (2*n + 1)^2.” NAME defines a(n) = S(2n,n), and OFFSET starts at 0.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the conjecture in 2025. Joaquim Manji Jung announced a proof in the November 30, 2026 OEIS comment and supplied the linked write-up. TrureTuring proves the full conjecture in D5.S1.Recurrence.Parity.CentralStirlingOddSquareDivisibility.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "40eac9cd4099531f8a001b8168e1a6bc3e13808c",
+    "sha256": "a91a8a053632488109593e3727b124a1fc1be2f4f9d7ad264dc92ae089796882"
+  },
+  "source_digest": "a91a8a053632488109593e3727b124a1fc1be2f4f9d7ad264dc92ae089796882",
+  "sources": {
+    "README.md": {
+      "sha256": "a91a8a053632488109593e3727b124a1fc1be2f4f9d7ad264dc92ae089796882"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), (2 * n + 1) ^ 2 ∣\n    Nat.stirlingSecond (2 * (2 * n + 1)) (2 * n + 1)\n",
+    "state": "preparing",
+    "target_digest": "951ebe33d053ce5943febd3cf26047b3bc27ef6c7329a03286de198733834811"
+  },
+  "target_id": "proposition"
+}

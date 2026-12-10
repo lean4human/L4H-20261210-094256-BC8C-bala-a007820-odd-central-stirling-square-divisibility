@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the term is S(2,1) = 1. The sequence itself has a(0) = 1, recorded as the first value in the OEIS DATA.",
+      "clause": "central-stirling-definition",
+      "conclusion": "The sequence term at m = 2n+1 is exactly Nat.stirlingSecond (2 * (2 * n + 1)) (2 * n + 1), the dividend in the Lean conclusion.",
+      "definitions": "The OEIS NAME uses S(2m,m) for the central term. Mathlib Nat.stirlingSecond counts partitions into exactly k nonempty blocks with r elements in the underlying set.",
+      "dependencies": "The frozen target imports Mathlib and uses Nat.stirlingSecond directly. The named OEIS sequence is expressed by this existing function and its two explicit arguments.",
+      "hypotheses": "The central sequence is defined at every natural index. Substituting m = 2n+1 requires no further premise about the sequence or its arguments.",
+      "nonvacuity": "The counting function gives a natural value at both displayed arguments for each n. Its first odd-index instance corresponds to the one-block partition of two elements.",
+      "quantifiers": "The notation S(r,k) describes a counting function. Its arguments are determined by the one universal natural index n in the target.",
+      "scope_and_credit": "The sequence identification is from OEIS A007820 NAME and the counting interpretation is consistent with COMMENTS entry 2. Bala’s contribution is the square divisibility assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 0 case has m = 1 and divisor 1. The central sequence entry at index zero belongs to the sequence domain while the divisibility question ranges over odd sequence indices.",
+      "clause": "natural-index-and-divisibility-domain",
+      "conclusion": "For every permitted natural n, the natural divisor (2n+1)^2 divides the natural value in the second-kind Stirling column 2n+1.",
+      "definitions": "The OEIS offset starts at zero. Lean instantiates divisibility on natural numbers because both the square and Nat.stirlingSecond have type ℕ.",
+      "dependencies": "Mathlib supplies the natural numbers, their exponentiation and divisibility. The frozen target writes the entire index rule directly using natural-number arithmetic.",
+      "hypotheses": "The natural index n is the sole input. Oddness of the sequence index is built into the expression 2n+1, so prime and composite odd indices are included.",
+      "nonvacuity": "The universal domain contains zero, and the divisor is positive for every natural n. In the first instance the pair of natural values is 1 and 1.",
+      "quantifiers": "The universal binder n : ℕ includes every nonnegative integer. Each positive odd sequence index occurs as m = 2n+1 for one such n.",
+      "scope_and_credit": "The zero-based sequence domain comes from OEIS A007820 OFFSET 0,3. The odd-index restriction is present in Bala’s original COMMENTS assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the conclusion is 1 ∣ S(2,1), with S(2,1) = 1. The formula covers every odd central entry and imposes no divisibility condition on even entries.",
+      "clause": "odd-index-square-divisibility",
+      "conclusion": "The phrase is divisible by puts the square on the left of ∣ and the Stirling number on the right. The Lean target asserts this positive divisibility for the entire range.",
+      "definitions": "Setting m = 2n+1 in a(m) = S(2m,m) gives row 2(2n+1) = 4n+2 and column 2n+1, in the same order as Nat.stirlingSecond.",
+      "dependencies": "The target uses only Mathlib notation and the second-kind Stirling function. The later Solution.lean cites the fixed TrureTuring result to prove the frozen proposition.",
+      "hypotheses": "Every natural n determines an odd m, including m = 1. The conjecture places no extra lower bound, primality condition or coprimality hypothesis on n.",
+      "nonvacuity": "The sequence entry and divisor are defined for every natural input, and n = 0 supplies a concrete instance. At n = 1 the statement is 9 ∣ S(6,3) = 90, the OEIS value a(3).",
+      "quantifiers": "Bala’s expression a(2*n+1) uses a free sequence parameter n in a universal conjecture. The Lean binder explicitly ranges over all natural n.",
+      "scope_and_credit": "Peter Bala proposed the full assertion on March 30, 2025. The fourth OEIS comment credits Joaquim Manji Jung’s later proof announcement. The pinned TrureTuring theorem provides the formal proof used here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06ac6640a08661432a1852ff52a5d25be674c73d52222d456461bc39d5deb05e",
+  "repository": "lean4human/L4H-20261210-094256-BC8C-bala-a007820-odd-central-stirling-square-divisibility",
+  "reviewer_operation": "site-review-UwV-rBMk75pFXQeujgqNAFZ_hKCTTAvxZWxIDz1uWZU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A007820 NAME and COMMENTS entry 2 establish the second-kind central sequence, and OFFSET supplies the zero start. COMMENTS entry 3 gives one universal square divisibility conjecture. The frozen README captures the sequence, natural domain and entire assertion, and each has an exact Lean anchor below. COMMENTS entry 4 and LINKS entry 4 concern the same conjecture’s later proof. The supplied entry contains no further independently posed open question.",
+  "source_digest": "a91a8a053632488109593e3727b124a1fc1be2f4f9d7ad264dc92ae089796882",
+  "target_id": "proposition"
+}

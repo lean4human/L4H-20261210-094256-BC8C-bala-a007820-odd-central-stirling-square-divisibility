@@ -24,6 +24,30 @@
           "value": "这条猜想利用奇数下标的素因子分解，给出相应中心斯特林数的素数幂整除下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero input gives odd index 1 and the instance 1 ∣ S(2,1). The sequence starts with a(0) = 1.",
+        "correspondence": {
+          "conclusion": "The square (2n+1)^2 divides a(2n+1), namely S(4n+2,2n+1), at every natural n.",
+          "correspondence": "The substitution m = 2n+1 in S(2m,m) gives the Lean first argument 2 * (2 * n + 1) and the second argument 2 * n + 1.",
+          "definitions": "The source sequence has a(m) = S(2m,m). The frozen Lean target expands the sequence term as Nat.stirlingSecond at the corresponding row and column.",
+          "hypotheses": "All nonnegative n are in scope and the sequence index 2n+1 is odd by construction. Divisibility is taken in the natural numbers.",
+          "reviewer": "site-review-UwV-rBMk75pFXQeujgqNAFZ_hKCTTAvxZWxIDz1uWZU",
+          "scope": "The frozen proposition covers the entire third OEIS comment. The fourth comment refers to that same conjecture and announces its proof.",
+          "source_statement": "The full assertion is OEIS A007820 COMMENTS entry 3, dated March 30, 2025, read with NAME, COMMENTS entry 2 and OFFSET."
+        },
+        "dependencies": "The target imports Mathlib. The referenced TrureTuring module is used by the solution file to prove this same proposition.",
+        "domains": "The index n and both Stirling arguments are natural numbers. Divisibility has natural-number divisor and dividend.",
+        "evidence": {
+          "audit_sha256": "2cac30e74e9f6549db4f326e31995467588bee3cd487c800f5b86c5a0f836631",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06ac6640a08661432a1852ff52a5d25be674c73d52222d456461bc39d5deb05e"
+        },
+        "nonvacuity": "The domain contains zero, and 2n+1 is positive for every natural n. There are no auxiliary premises to satisfy.",
+        "preparer": "site-publication-40eac9cd4099531f8a001b8168e1a6bc3e13808c",
+        "reviewer": "site-review-UwV-rBMk75pFXQeujgqNAFZ_hKCTTAvxZWxIDz1uWZU",
+        "source_sha256": "a91a8a053632488109593e3727b124a1fc1be2f4f9d7ad264dc92ae089796882",
+        "target_digest": "951ebe33d053ce5943febd3cf26047b3bc27ef6c7329a03286de198733834811"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "40eac9cd4099531f8a001b8168e1a6bc3e13808c",
         "sha256": "a91a8a053632488109593e3727b124a1fc1be2f4f9d7ad264dc92ae089796882"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "951ebe33d053ce5943febd3cf26047b3bc27ef6c7329a03286de198733834811"
     }
   }
