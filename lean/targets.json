@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094256-BC8C-bala-a007820-odd-central-stirling-square-divisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S(r,k)$ be the Stirling number of the second kind, the number of partitions of an $r$-element set into exactly $k$ nonempty blocks. The central sequence in OEIS A007820 is $a(m)=S(2m,m)$.\n\nProve Bala’s conjecture that $(2n+1)^2$ divides $a(2n+1)$ for every nonnegative integer $n$. In terms of Stirling numbers, this is\n$$\n(2n+1)^2 \\mid S(4n+2,2n+1).\n$$",
+          "title": "Bala’s square divisibility conjecture for odd-indexed central Stirling numbers",
+          "value": "For each odd index, the conjecture bounds the prime-power divisibility of the central Stirling number from below using the prime factorization of that index."
+        },
+        "zh": {
+          "statement": "设 $S(r,k)$ 是第二类斯特林数，即将一个含 $r$ 个元素的集合划分为恰好 $k$ 个非空块的方式数。OEIS A007820 给出的中心斯特林数列为 $a(m)=S(2m,m)$。\n\n证明对每个非负整数 $n$，$(2n+1)^2$ 整除 $a(2n+1)$。这等价于\n$$\n(2n+1)^2 \\mid S(4n+2,2n+1).\n$$",
+          "title": "巴拉关于奇数下标中心斯特林数的平方整除猜想",
+          "value": "这条猜想利用奇数下标的素因子分解，给出相应中心斯特林数的素数幂整除下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A007820, COMMENTS, third entry, signed Peter Bala, March 30, 2025. It reads “Conjecture: a(2*n+1) is divisible by (2*n + 1)^2.” NAME defines a(n) = S(2n,n), and OFFSET starts at 0.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala proposed the conjecture in 2025. Joaquim Manji Jung announced a proof in the November 30, 2026 OEIS comment and supplied the linked write-up. TrureTuring proves the full conjecture in D5.S1.Recurrence.Parity.CentralStirlingOddSquareDivisibility.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "40eac9cd4099531f8a001b8168e1a6bc3e13808c",
+        "sha256": "a91a8a053632488109593e3727b124a1fc1be2f4f9d7ad264dc92ae089796882"
+      },
+      "state": "preparing",
+      "target_digest": "951ebe33d053ce5943febd3cf26047b3bc27ef6c7329a03286de198733834811"
+    }
+  }
 }
